@@ -8,6 +8,10 @@ AI coding assistants (Claude Code, Copilot, ChatGPT, Cursor and others) are allo
 
 > Read https://github.com/ontrack-features-t3-2026/team-guide/blob/main/AGENTS.md before doing anything.
 
+## Install the team skills
+
+[skills/](skills/README.md) has skills that make your agent commit, write PRs, test and debug the way we do. Claude Code users: run the three install commands there once.
+
 ## Rules
 
 1. **Understand it before you commit it.** You should be able to explain every line in your PR to a reviewer. If you can't, don't submit it.

@@ -207,12 +207,15 @@ docker exec $C bash -c 'for p in $(pgrep -f "puma|sidekiq|ng serve"); do kill $p
 5. **Commit** with Conventional Commits, e.g. `feat(ppi): add unit summary endpoint` or `fix(web): handle empty cohort state`.
    - One logical change per commit.
    - **No AI co-author trailers** (`Co-Authored-By: Claude …` or similar).
-6. **Open a PR into `t3-keystone`** in the team organisation, using the PR template. Link the api and web PRs to each other when a change spans both.
+   - Full rules: [skills/commit/SKILL.md](skills/commit/SKILL.md). Follow it for every commit.
+6. **Open a PR into `t3-keystone`** in the team organisation, using the PR template and [skills/pull-request/SKILL.md](skills/pull-request/SKILL.md). Link the api and web PRs to each other when a change spans both.
 7. **Never:**
    - push to `t3-keystone`, `11.0.x` or `main`;
    - force-push a shared branch;
    - merge your own PR;
    - open PRs to `thoth-tech` or `doubtfire-lms` without the lead's say-so.
+
+Other team skills (TDD, debugging, handoff): [skills/README.md](skills/README.md). Bugs found along the way that are outside the task: suggest the user opens an issue ([ISSUES.md](ISSUES.md)) rather than fixing them in the same change.
 
 ## 9. Security and privacy rules
 
