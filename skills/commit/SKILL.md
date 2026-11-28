@@ -16,7 +16,7 @@ git branch --show-current
 git status --short
 ```
 
-- If the branch is `t3-keystone`, `11.0.x` or `main`, **stop**. Tell the user to make a branch from `origin/t3-keystone` first, named `<type>/<short-description>` with a type from the team guide's CONTRIBUTING.md (`feature/`, `fix/`, `enhance/`, `looks/`, `quality/`, `test/`, `doc/`, `config/`, `speed/`).
+- If the branch is `11.1.x`, `t2-reference`, `11.0.x` or `main`, **stop**. Tell the user to make a branch from `origin/11.1.x` first, named `<type>/<short-description>` with a type from the team guide's CONTRIBUTING.md (`feature/`, `fix/`, `enhance/`, `looks/`, `quality/`, `test/`, `doc/`, `config/`, `speed/`).
 - If the change spans api and web, make a commit in each repo. Never commit the submodule pointer in `doubtfire-deploy` unless the user asks.
 
 ## 2. Choose what goes in

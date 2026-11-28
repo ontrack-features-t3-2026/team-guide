@@ -37,7 +37,8 @@ Words you'll see in OnTrack's code, docs and meetings.
 | **Entity** | Defines the JSON an API endpoint returns (`app/api/entities/`) |
 | **Sidekiq** | Runs background jobs (`app/sidekiq/`) from a Redis queue |
 | **Seed / populate** | Fill the local database with fake test data (`rake db:populate`) |
-| **`t3-keystone`** | Our team's shared branch. See [BRANCHES.md](BRANCHES.md). |
+| **`11.1.x`** | Our team's shared branch. See [BRANCHES.md](BRANCHES.md). |
+| **`t2-reference`** | Read-only branch with T2 2026's work, kept for reviewing and porting it. See [BRANCHES.md](BRANCHES.md). |
 | **Upstream** | The repo ours came from: `thoth-tech`, and above that `doubtfire-lms` |
-| **11.0.x** | Thoth Tech's current main branch (OnTrack version 11) |
+| **11.0.x** | Thoth Tech's current main branch, older than doubtfire-lms `11.1.x` |
 | **T2 / T3** | Trimester 2 / 3. T2 2026 built most of the features we're continuing. |

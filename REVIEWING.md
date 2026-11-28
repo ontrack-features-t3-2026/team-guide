@@ -5,7 +5,7 @@ A review is checking that the change **does what the card asks, works, and is sa
 ## 1. Understand it (5 min)
 
 - Read the Planner card and the PR description. What should be different after this merges?
-- **Is the base branch `t3-keystone`** in `ontrack-features-t3-2026`? If not, stop and tell the author.
+- **Is the base branch `11.1.x`** in `ontrack-features-t3-2026`? If not, stop and tell the author.
 - Does it span api *and* web? Then find the linked PR and review them together.
 
 If you can't tell what the PR is for, ask the author to improve the description before going further.
@@ -36,7 +36,7 @@ For an api + web pair, check out both PRs (one in each repo). Then:
 - run the tests for the changed files;
 - **use the feature** as the roles it affects, e.g. `student_1` and `atutor`.
 
-When you're done, go back to the team branch: `git switch t3-keystone`.
+When you're done, go back to the team branch: `git switch 11.1.x`.
 
 ## 4. Security and privacy check
 
@@ -59,7 +59,7 @@ On GitHub: **Files changed → Review changes**.
 Write a short summary:
 
 ```
-Tested as student_1 and atutor on t3-keystone + this branch.
+Tested as student_1 and atutor on 11.1.x + this branch.
 ✅ Unit summary shows for a 25-student unit, hidden for 10
 ✅ Tests pass, build passes
 ❗ The endpoint accepts target_grade from the query string — should come from the project (see comment)

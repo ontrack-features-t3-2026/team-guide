@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Write the description for a pull request into the Features team's t3-keystone branch, using the team PR template. Use when the user asks to open a PR, write or improve a PR description, or get a branch ready for review.
+description: Write the description for a pull request into the Features team's 11.1.x branch, using the team PR template. Use when the user asks to open a PR, write or improve a PR description, or get a branch ready for review.
 ---
 
 # Pull request descriptions for OnTrack
@@ -9,13 +9,13 @@ A PR description lets a teammate review in about 30 minutes: what changed, proof
 
 ## Before writing
 
-1. Check the base: PRs go to **`t3-keystone`** in `ontrack-features-t3-2026`, never to `thoth-tech` or `doubtfire-lms`. If the user asks for an upstream PR, stop and tell them the team lead does that.
+1. Check the base: PRs go to **`11.1.x`** in `ontrack-features-t3-2026`, never to `thoth-tech` or `doubtfire-lms`. If the user asks for an upstream PR, stop and tell them the team lead does that.
 2. Read what's actually in the branch, not what you remember doing:
    ```bash
    git fetch origin
-   git log --oneline origin/t3-keystone..HEAD
-   git diff --stat origin/t3-keystone...HEAD
-   git diff origin/t3-keystone...HEAD
+   git log --oneline origin/11.1.x..HEAD
+   git diff --stat origin/11.1.x...HEAD
+   git diff origin/11.1.x...HEAD
    ```
 3. If the diff includes unrelated files (formatting sweeps, lockfile churn, stray debug code), tell the user before writing the description. The fix is a smaller branch, not a longer description.
 4. If a matching branch exists in the other repo (api ↔ web), note it for "Linked PR".
@@ -73,7 +73,7 @@ Same format as a commit subject: `feat(ppi): add unit summary endpoint for staff
 
 ## Don't
 
-- Don't open the PR or push unless the user asks. Give them the title and body to paste, or use `gh pr create --base t3-keystone` only when they say to.
+- Don't open the PR or push unless the user asks. Give them the title and body to paste, or use `gh pr create --base 11.1.x` only when they say to.
 - No "This PR introduces a comprehensive…", no lists of every file, no restating the commits one by one, no emoji.
 - No AI attribution lines ("Generated with…", co-author trailers).
 - No real student data in descriptions or screenshots.

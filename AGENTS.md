@@ -32,15 +32,17 @@ It's split across three repositories that run together:
 
 | Remote | URL pattern | Use |
 |---|---|---|
-| **Team org (default)** | `github.com/ontrack-features-t3-2026/<repo>` | All team work. Branch from and PR into **`t3-keystone`**. |
-| Company | `github.com/thoth-tech/<repo>` | Thoth Tech's repos. Finished features go here as PRs into `11.0.x`. The team lead opens these. |
+| **Team org (default)** | `github.com/ontrack-features-t3-2026/<repo>` | All team work. Branch from and PR into **`11.1.x`**. |
+| Company | `github.com/thoth-tech/<repo>` | Thoth Tech's repos. Finished features go here as PRs. The team lead opens these. |
 | Open-source upstream | `github.com/doubtfire-lms/<repo>` | Original project. Don't open PRs here. |
 
-**`t3-keystone`** is the team's integration branch in all three repos:
-- **api and web:** thoth-tech `11.0.x`, plus all of T2 2026's Features work (thoth-tech PRs API #119–#127 and web #534–#547), plus T2's final organisation changes.
-- **deploy:** its submodules are pinned to the matching api and web `t3-keystone` commits, and `.gitmodules` points at the team organisation.
+**`11.1.x`** is the team's integration branch in all three repos:
+- **api, web and deploy:** doubtfire-lms `11.1.x`, the version Deakin runs. **T2's work is not on it.**
+- **deploy:** `.gitmodules` points api and web at the team organisation.
 
-It's protected: PR required, 1 approval, only the lead merges, no direct pushes, no force-pushes. **Never push to `t3-keystone` and never force-push shared branches.**
+**`t2-reference`** holds T2 2026's work (thoth-tech `11.0.x` plus T2's PRs). It's locked and read-only. T2 features are reviewed there and ported onto `11.1.x` one at a time; see [FEATURE-REVIEW.md](FEATURE-REVIEW.md).
+
+It's protected: PR required, 1 approval, only the lead merges, no direct pushes, no force-pushes. **Never push to `11.1.x` and never force-push shared branches.**
 
 ## 3. Folder layout on disk
 
@@ -85,13 +87,13 @@ The api and web repos sit **inside** the deploy repo as submodules. The dev cont
 Needs: Git, Docker Desktop (give it **at least 6 GB of memory**, Settings → Resources), and VS Code with the Dev Containers extension. Ruby and Node are **not** needed on the host; they're inside the container.
 
 ```bash
-git clone --recurse-submodules -b t3-keystone \
+git clone --recurse-submodules -b 11.1.x \
   https://github.com/ontrack-features-t3-2026/doubtfire-deploy.git
 cd doubtfire-deploy
 
 # Submodules check out at a pinned commit (detached HEAD). Put both on the team branch:
-git -C doubtfire-api switch t3-keystone
-git -C doubtfire-web switch t3-keystone
+git -C doubtfire-api switch 11.1.x
+git -C doubtfire-web switch 11.1.x
 ```
 
 Then either:
@@ -178,7 +180,7 @@ docker exec $C bash -c 'for p in $(pgrep -f "puma|sidekiq|ng serve"); do kill $p
 - **API tests share the dev database.** `devcontainer.env` sets `DF_TEST_DB_DATABASE=doubtfire-dev`, so the full API suite can wipe your seeded dev data.
   - Run single test files while developing.
   - Re-seed afterwards with `bundle exec rake db:populate` if needed.
-  - Not yet verified on t3-keystone: whether the suite needs a separate test DB.
+  - Not yet verified on 11.1.x: whether the suite needs a separate test DB.
 - **"Required ruby-3.4.10 is not installed"** comes from RVM and is harmless. The container's active Ruby is 3.4.10.
 - **`/api/settings` returns 419 when signed out.** That's intended (T2 security change). Public settings are at `/api/settings/public`.
 - **Stale Rails PID file** ("A server is already running"): start with `-P /workspace/tmp/rails-server.pid`, or delete `doubtfire-api/tmp/pids/server.pid` once you've confirmed no server is running.
@@ -186,14 +188,14 @@ docker exec $C bash -c 'for p in $(pgrep -f "puma|sidekiq|ng serve"); do kill $p
 - **macOS zsh** doesn't word-split `$var` in `for x in $var`. Use `bash -c` for scripted loops.
 - **Peer progress shows "unavailable" locally.**
   - The privacy floor needs 21 or more peers, and the seeded units have at most 17 students.
-  - It also needs `DF_PPI_MINIMUM_COHORT_SIZE` and `DF_PPI_STALE_AFTER_HOURS` (both in `devcontainer.env` on t3-keystone; recreate the container after pulling).
+  - It also needs `DF_PPI_MINIMUM_COHORT_SIZE` and `DF_PPI_STALE_AFTER_HOURS` (both in `devcontainer.env` on `t2-reference`; PPI isn't on `11.1.x` until it's ported).
   - The feature is off per unit: `units.peer_progress_enabled` defaults to false.
 
 ## 8. How to make a change
 
 1. **Start from the latest team branch:**
    ```bash
-   git fetch origin && git switch -c <type>/<short-description> origin/t3-keystone
+   git fetch origin && git switch -c <type>/<short-description> origin/11.1.x
    ```
    - Branch types: `feature/`, `fix/`, `enhance/`, `looks/`, `quality/`, `doc/`, `config/`, `speed/`, `test/`.
    - If the change spans api and web, use the **same branch name in both**.
@@ -208,9 +210,9 @@ docker exec $C bash -c 'for p in $(pgrep -f "puma|sidekiq|ng serve"); do kill $p
    - One logical change per commit.
    - **No AI co-author trailers** (`Co-Authored-By: Claude …` or similar).
    - Full rules: [skills/commit/SKILL.md](skills/commit/SKILL.md). Follow it for every commit.
-6. **Open a PR into `t3-keystone`** in the team organisation, using the PR template and [skills/pull-request/SKILL.md](skills/pull-request/SKILL.md). Link the api and web PRs to each other when a change spans both.
+6. **Open a PR into `11.1.x`** in the team organisation, using the PR template and [skills/pull-request/SKILL.md](skills/pull-request/SKILL.md). Link the api and web PRs to each other when a change spans both.
 7. **Never:**
-   - push to `t3-keystone`, `11.0.x` or `main`;
+   - push to `11.1.x`, `t2-reference`, `11.0.x` or `main`;
    - force-push a shared branch;
    - merge your own PR;
    - open PRs to `thoth-tech` or `doubtfire-lms` without the lead's say-so.
@@ -231,10 +233,8 @@ Other team skills (TDD, debugging, handoff): [skills/README.md](skills/README.md
 ## 10. Current focus (update as work moves)
 
 - **Backlog:** see the team's Planner board and the "Features Team Backlog – T3 2026" doc. Ask the lead for links.
-- **Top priority: peer progress (PPI).**
-  - **Live already:** the task-level indicator (`GET /api/projects/:id/task_def_id/:task_definition_id/peer_progress`) and the nightly `AggregatePeerProgressJob`.
-  - **Demo-only still:**
-    - the progress-dashboard unit summary (`ProgressDashboardComponent.loadPeerProgressUnitSummary()`);
-    - the burndown peer median.
-  - The design notes for the live unit summary are in `doubtfire-web/docs/ppi-f02-unit-summary-handover.md`.
-- **T2 code still to land:** T2's 24 thoth-tech PRs are unmerged. T3 PRs to thoth-tech will depend on them, so say so in the PR description.
+- **Now:** reviewing T2's features on `t2-reference` and porting the ones we keep onto `11.1.x`, one feature per PR. Follow [FEATURE-REVIEW.md](FEATURE-REVIEW.md).
+- **Top priority: peer progress (PPI).** On `t2-reference`:
+  - **Live:** the task-level indicator (`GET /api/projects/:id/task_def_id/:task_definition_id/peer_progress`) and the nightly `AggregatePeerProgressJob`.
+  - **Demo-only:** the progress-dashboard unit summary and the burndown peer median. Design notes: `doubtfire-web/docs/ppi-f02-unit-summary-handover.md` on `t2-reference`.
+- **Upstream:** thoth-tech has no `11.1.x` yet; the lead has asked the maintainers for one. Don't open PRs to thoth-tech.

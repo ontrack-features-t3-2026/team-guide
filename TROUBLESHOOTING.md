@@ -57,14 +57,14 @@ The tests use the same database as development. Refill it with `bundle exec rake
 
 ## Git
 
-**`git push` is rejected for `t3-keystone`**
+**`git push` is rejected for `11.1.x`**
 That's expected: it's protected. Push your **own** branch and open a PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **My PR shows hundreds of unrelated changes**
-The base branch is wrong. GitHub may have picked `thoth-tech`. Edit the PR and set the base to `ontrack-features-t3-2026` / `t3-keystone`.
+The base branch is wrong. GitHub may have picked `thoth-tech`. Edit the PR and set the base to `ontrack-features-t3-2026` / `11.1.x`.
 
 **"detached HEAD" in `doubtfire-api` or `doubtfire-web`**
-Submodules start like that. Run `git switch t3-keystone`, or switch to your own branch.
+Submodules start like that. Run `git switch 11.1.x`, or switch to your own branch.
 
 **The commit is blocked by a commitlint or husky error**
 Your commit message must follow the format `type(area): message`, e.g. `fix(web): handle empty list`. If the hook itself can't run on your computer, commit from a terminal inside the container.

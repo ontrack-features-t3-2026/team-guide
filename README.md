@@ -21,7 +21,7 @@ Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t
 | [REVIEWING.md](REVIEWING.md) | Someone asks you to review their PR |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Something's broken |
 | [ISSUES.md](ISSUES.md) | You found a bug or have an idea: report it as a GitHub issue |
-| [BRANCHES.md](BRANCHES.md) | You're unsure which branch to use, or what's already on `t3-keystone` |
+| [BRANCHES.md](BRANCHES.md) | You're unsure which branch to use, or what's already on `11.1.x` |
 | [GLOSSARY.md](GLOSSARY.md) | You meet a word you don't know |
 | [AI-USE.md](AI-USE.md) | You're using Claude, Copilot, ChatGPT or similar |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding agents. Point your agent here. |
@@ -36,12 +36,12 @@ Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t
 | [doubtfire-api](https://github.com/ontrack-features-t3-2026/doubtfire-api) | Backend: Ruby on Rails API, database, background jobs |
 | [doubtfire-web](https://github.com/ontrack-features-t3-2026/doubtfire-web) | Frontend: Angular app |
 
-All three use **`t3-keystone`** as the team branch. It already contains all of T2 2026's Features work.
+All three use **`11.1.x`** as the team branch: the latest doubtfire-lms code, the version Deakin runs. T2 2026's work is kept on the read-only **`t2-reference`** branch and ported over feature by feature.
 
 ## How work flows
 
 ```
-Planner card → your branch (from t3-keystone) → PR into t3-keystone → 1 approval → lead merges
+Planner card → your branch (from 11.1.x) → PR into 11.1.x → 1 approval → lead merges
                                                                                         ↓
                                                   finished feature → lead opens PR to thoth-tech
 ```

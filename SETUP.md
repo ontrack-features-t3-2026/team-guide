@@ -31,7 +31,7 @@ You **don't** need Ruby, Node or MariaDB on your computer. They all run inside D
 
 ```bash
 mkdir -p ~/ontrack && cd ~/ontrack
-git clone --recurse-submodules -b t3-keystone \
+git clone --recurse-submodules -b 11.1.x \
   https://github.com/ontrack-features-t3-2026/doubtfire-deploy.git
 cd doubtfire-deploy
 ```
@@ -47,8 +47,8 @@ doubtfire-deploy/
 Submodules start on a fixed commit, not a branch. Put both on the team branch:
 
 ```bash
-git -C doubtfire-api switch t3-keystone
-git -C doubtfire-web switch t3-keystone
+git -C doubtfire-api switch 11.1.x
+git -C doubtfire-web switch 11.1.x
 ```
 
 Set your name for commits, in each repo you'll commit to:

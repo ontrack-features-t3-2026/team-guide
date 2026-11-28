@@ -5,11 +5,11 @@ From a task on the Planner board to merged code.
 ```
 Planner card (assigned to you)
    ↓
-your own branch, made from t3-keystone
+your own branch, made from 11.1.x
    ↓
 small commits + tests
    ↓
-PR into t3-keystone  →  1 teammate approves  →  team lead merges
+PR into 11.1.x  →  1 teammate approves  →  team lead merges
    ↓
 when a whole feature is done: lead opens a PR to thoth-tech
 ```
@@ -17,7 +17,7 @@ when a whole feature is done: lead opens a PR to thoth-tech
 ## The rules
 
 1. **One Planner card = one branch = one PR.** If a card is too big for a PR someone can review in about 30 minutes, ask the lead to split it.
-2. **Never commit to `t3-keystone` directly.** It's protected, so pushes are rejected anyway.
+2. **Never commit to `11.1.x` directly.** It's protected, so pushes are rejected anyway.
 3. **Never merge your own PR.** One teammate approves, then the lead merges.
 4. **Never open PRs to `thoth-tech` or `doubtfire-lms` yourself.** The lead sends finished features upstream.
 5. **No secrets, no real student data.** No passwords, tokens or `.env` files in commits; synthetic data only in tests and screenshots. See [the security rules](#security-and-privacy).
@@ -32,11 +32,11 @@ when a whole feature is done: lead opens a PR to thoth-tech
 
 ## 2. Make a branch
 
-Always start from the **latest** `t3-keystone`. Run this inside the repo you're changing (`doubtfire-api` or `doubtfire-web`):
+Always start from the **latest** `11.1.x`. Run this inside the repo you're changing (`doubtfire-api` or `doubtfire-web`):
 
 ```bash
 git fetch origin
-git switch -c feature/ppi-unit-summary origin/t3-keystone
+git switch -c feature/ppi-unit-summary origin/11.1.x
 ```
 
 **Branch names:** `<type>/<short-description>`, lowercase with hyphens.
@@ -101,7 +101,7 @@ New code needs tests:
 ## 5. Open the PR
 
 1. On GitHub, click **Compare & pull request** on your branch.
-2. **Check the base branch is `t3-keystone`** in `ontrack-features-t3-2026`, **not** `thoth-tech` and not `11.0.x`. GitHub sometimes defaults to the parent repo, so check every time.
+2. **Check the base branch is `11.1.x`** in `ontrack-features-t3-2026`, **not** `thoth-tech` and not `11.0.x`. GitHub sometimes defaults to the parent repo, so check every time.
 3. Fill in the [PR template](templates/pull_request_template.md): what, why, how you tested, screenshots, and the link to the Planner card.
 4. Not finished yet but want early feedback? Open it as a **Draft**.
 5. Ask for a review in the team chat, and move the Planner card to **In review**.
@@ -113,15 +113,15 @@ New code needs tests:
 - Reply to each comment, even if just "Fixed in abc123".
 - Once approved, the lead merges.
 - Move the Planner card to **Done**.
-- Delete your branch (GitHub offers a button), then start your next card from a fresh `t3-keystone`.
+- Delete your branch (GitHub offers a button), then start your next card from a fresh `11.1.x`.
 
 ## Keeping your branch up to date
 
-If `t3-keystone` moved on while you were working:
+If `11.1.x` moved on while you were working:
 
 ```bash
 git fetch origin
-git merge origin/t3-keystone       # fix any conflicts, then commit
+git merge origin/11.1.x       # fix any conflicts, then commit
 git push
 ```
 

@@ -42,7 +42,7 @@ you find a bug → open an issue → lead triages (weekly)
 
 - Issues labelled **`good first issue`** or **`help wanted`** are free to take. Comment "I'll take this", and the lead assigns you.
 - Other issues: ask the lead first, as they may already be on someone's Planner card.
-- Make a branch from `t3-keystone` as usual ([CONTRIBUTING.md](CONTRIBUTING.md)) and put this in the PR description:
+- Make a branch from `11.1.x` as usual ([CONTRIBUTING.md](CONTRIBUTING.md)) and put this in the PR description:
   ```
   Fixes ontrack-features-t3-2026/team-guide#12
   ```

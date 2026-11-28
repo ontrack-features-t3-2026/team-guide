@@ -72,4 +72,4 @@ body:
     attributes:
       label: Branch and commit
       description: Output of `git branch --show-current` and `git log -1 --oneline` in the repo, if you're running it locally.
-      placeholder: t3-keystone, 179b22c21
+      placeholder: 11.1.x, ce0f2b245

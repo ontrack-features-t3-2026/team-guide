@@ -24,7 +24,7 @@
 
 ## Checklist
 
-- [ ] Base branch is **`t3-keystone`** in `ontrack-features-t3-2026`
+- [ ] Base branch is **`11.1.x`** in `ontrack-features-t3-2026`
 - [ ] One card, one focused change. No unrelated files.
 - [ ] No passwords, tokens, keys, `.env` files or real student data
 - [ ] New endpoints have an authorisation check **and** a test for it
