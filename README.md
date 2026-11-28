@@ -3,13 +3,49 @@
 The team guide for the OnTrack Features team, Trimester 3 2026 (Thoth Tech).
 Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t3-2026)
 
-> **Draft structure.** Only `AGENTS.md` is written so far. The other files are planned.
+## New to the team? Do these in order
 
-| File | For | Status |
-|---|---|---|
-| [AGENTS.md](AGENTS.md) | AI coding agents (and curious humans): repo map, local setup, commands, pitfalls, rules | Draft |
-| `SETUP.md` | People: step-by-step local setup with screenshots | Planned |
-| `CONTRIBUTING.md` | Branch naming, commits, PR flow into `t3-keystone`, review rules | Planned |
-| `.github/pull_request_template.md` | PR template for the api, web and deploy repos | Planned |
-| `review-checklist.md` | What reviewers check | Planned |
-| `branch-register.md` | Which shared branches exist and what's on them | Planned |
+1. **Get access:** send the team lead your GitHub username, then accept the organisation invite.
+2. **Set up OnTrack locally:** [SETUP.md](SETUP.md). About an hour the first time.
+3. **Learn the words:** [GLOSSARY.md](GLOSSARY.md). Unit, project, task definition, PPI…
+4. **Learn how we work:** [CONTRIBUTING.md](CONTRIBUTING.md). Branches, commits, PRs.
+5. **Pick a card** on the Planner board, and make your first PR.
+
+## The guide
+
+| File | Read it when |
+|---|---|
+| [SETUP.md](SETUP.md) | Getting OnTrack running on your machine |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Before your first change: the workflow from card to merged PR |
+| [REVIEWING.md](REVIEWING.md) | Someone asks you to review their PR |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Something's broken |
+| [BRANCHES.md](BRANCHES.md) | You're unsure which branch to use, or what's already on `t3-keystone` |
+| [GLOSSARY.md](GLOSSARY.md) | You meet a word you don't know |
+| [AI-USE.md](AI-USE.md) | You're using Claude, Copilot, ChatGPT or similar |
+| [AGENTS.md](AGENTS.md) | Instructions for AI coding agents. Point your agent here. |
+| [templates/pull_request_template.md](templates/pull_request_template.md) | Opening a PR. Copy it into the description. |
+
+## The repos
+
+| Repo | What it is |
+|---|---|
+| [doubtfire-deploy](https://github.com/ontrack-features-t3-2026/doubtfire-deploy) | Start here. Holds the dev container and the other two repos (as submodules). |
+| [doubtfire-api](https://github.com/ontrack-features-t3-2026/doubtfire-api) | Backend: Ruby on Rails API, database, background jobs |
+| [doubtfire-web](https://github.com/ontrack-features-t3-2026/doubtfire-web) | Frontend: Angular app |
+
+All three use **`t3-keystone`** as the team branch. It already contains all of T2 2026's Features work.
+
+## How work flows
+
+```
+Planner card → your branch (from t3-keystone) → PR into t3-keystone → 1 approval → lead merges
+                                                                                        ↓
+                                                  finished feature → lead opens PR to thoth-tech
+```
+
+## Quick reference
+
+- **App:** http://localhost:4200
+- **API docs:** http://localhost:3000/api/docs/
+- **Test logins** (password `password`): `student_1`, `atutor`, `aconvenor`, `aadmin`
+- **Help:** post in the team chat with the exact error and what you ran.
