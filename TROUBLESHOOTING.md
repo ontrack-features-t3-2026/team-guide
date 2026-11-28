@@ -18,15 +18,28 @@ You cloned without submodules. From `doubtfire-deploy`, run:
 git submodule update --init doubtfire-api doubtfire-web
 ```
 
+**Setup stops with `No such file or directory` … `TaskFiles/1.1P.pdf`**
+A bug in doubtfire-lms `11.1.x` (backlog B-01): importing task files from a zip saves them to the wrong folder. Until our fix is merged into `11.1.x`, change line 2808 of `doubtfire-api/app/models/unit.rb` to:
+```ruby
+file.extract("#{FileHelper.sanitized_filename(td.abbreviation)}#{File.extname(file.name)}", destination_directory: task_path) { true }
+```
+Then reset the database (below). Don't commit that change on your own branch.
+
+**Setup says "Table … already exists", or the test data is half there**
+Reset the database. In a container terminal, from `doubtfire-api` (takes 10–20 minutes):
+```bash
+bundle exec rake db:drop && bundle exec rake db:populate && bundle exec rake db:simulate_signoff
+```
+
 **Windows: everything is very slow, or file changes aren't noticed**
 Move the clone inside WSL (`\\wsl$\Ubuntu\home\<you>\ontrack`) and open it from there with VS Code's WSL extension.
 
 ## Web app (Angular, port 4200)
 
 **The web terminal stops with `exit code 137`, "Killed", or "JavaScript heap out of memory"**
-Docker ran out of memory. In Docker Desktop, go to Settings → Resources and set Memory to **6 GB or more**, apply, and reopen the container. On a machine with 8 GB total, use the lower-memory start command instead (in a terminal inside the container, from `doubtfire-web`):
+Docker ran out of memory. It often happens on the first page load, while Angular bundles its dependencies. In Docker Desktop, go to Settings → Resources and set Memory to **6 GB or more**, apply, and reopen the container. On a machine with 8 GB total, use the lower-memory start command instead (in a terminal inside the container, from `doubtfire-web`):
 ```bash
-NODE_OPTIONS=--max_old_space_size=2560 npx ng serve --configuration docker --proxy-config proxy.conf.json --host 0.0.0.0 --poll=2000
+NODE_OPTIONS=--max_old_space_size=2048 npx ng serve --configuration docker --proxy-config proxy.conf.json --host 0.0.0.0 --poll=2000
 ```
 
 **localhost:4200 doesn't load**
@@ -53,7 +66,7 @@ Harmless warning from RVM. Ignore it. Ruby 3.4.10 is what's actually running.
 That's intentional; it needs a login. Signed-out pages use `/api/settings/public`.
 
 **Running the API tests wiped my test data**
-The tests use the same database as development. Refill it with `bundle exec rake db:populate`. While developing, run only the test files you need.
+The tests use the same database as development. Reset it with the command under *Setup says "Table … already exists"* above. While developing, run only the test files you need.
 
 ## Git
 

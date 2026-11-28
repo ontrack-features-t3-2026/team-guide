@@ -62,6 +62,9 @@ git -C doubtfire-web config user.email "<your email>"
 
 ## 4. Start the dev container
 
+> **Known issue (until backlog B-01 is merged):** the first-time setup stops with `No such file or directory … TaskFiles/1.1P.pdf`. The fix is in [TROUBLESHOOTING.md](TROUBLESHOOTING.md#setup-and-docker). It takes a minute.
+
+
 1. Open Docker Desktop and wait until it says it's running.
 2. In VS Code: **File → Open Folder → `doubtfire-deploy`**.
 3. Click **"Reopen in Container"** when it pops up. If it doesn't, press F1 → *Dev Containers: Reopen in Container*.

@@ -42,7 +42,14 @@ Run the app with api and web on `t2-reference`, and sign in as each role it affe
 - [ ] Light and dark mode both look right.
 - [ ] Usable with the keyboard only, and at phone width.
 
-**Switching branches changes the database.** `t2-reference` and `11.1.x` have different migrations, so a database set up for one won't fit the other. Ask the lead before switching your dev container between them.
+**Don't switch one setup between branches.** `t2-reference` and `11.1.x` have different migrations, so a database set up for one won't fit the other. Keep T2's version in a second clone of deploy, in a folder with a different name. Docker keeps a separate database per folder:
+```bash
+git clone --recurse-submodules -b t2-reference \
+  https://github.com/ontrack-features-t3-2026/doubtfire-deploy.git doubtfire-deploy-t2
+git -C doubtfire-deploy-t2/doubtfire-api switch t2-reference
+git -C doubtfire-deploy-t2/doubtfire-web switch t2-reference
+```
+Only one setup can run at a time, because they use the same container names and ports. Close VS Code on one (or run `docker compose -p <folder>_devcontainer -f .devcontainer/docker-compose.yml down` from it) before opening the other. `down` keeps the database.
 
 ### 3. Check who can see what
 This is where T2's code is least checked, so be thorough.
