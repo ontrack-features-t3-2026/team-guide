@@ -17,6 +17,7 @@ Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t
 |---|---|
 | [SETUP.md](SETUP.md) | Getting OnTrack running on your machine |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Before your first change: the workflow from card to merged PR |
+| [FEATURE-REVIEW.md](FEATURE-REVIEW.md) | You've been given a T2 feature area to test |
 | [REVIEWING.md](REVIEWING.md) | Someone asks you to review their PR |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Something's broken |
 | [BRANCHES.md](BRANCHES.md) | You're unsure which branch to use, or what's already on `t3-keystone` |
