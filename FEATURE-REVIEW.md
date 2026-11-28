@@ -53,7 +53,7 @@ cd /workspace/doubtfire-web && npx ng test --include='src/app/dashboard/**/*.spe
 Don't run the whole API suite: it shares the dev database and wipes your test data.
 
 ### 5. Report
-For **each** problem you find, make a Planner card:
+For **each** problem you find, [open a GitHub issue](ISSUES.md) (the bug form asks for all of this):
 - **Title:** `[area] what's wrong`, e.g. `[PPI] cohort size check skipped for tutors`
 - **Body:** steps to reproduce, what you expected, what happened, the role you used, and a screenshot if it's visual.
 - **Label:** `bug`, `security`, `a11y` or `tidy-up`, plus how bad it is: *blocks use*, *wrong but usable*, or *cosmetic*.
@@ -62,12 +62,12 @@ Then post a short summary for your area in the team chat: what works, what doesn
 
 ## Fixing what you find
 
-Fixes are normal PRs: a `fix/<short-name>` branch from `t3-keystone`, one problem per PR, following [CONTRIBUTING.md](CONTRIBUTING.md). Mention the card in the PR description.
+Fixes are normal PRs: a `fix/<short-name>` branch from `t3-keystone`, one problem per PR, following [CONTRIBUTING.md](CONTRIBUTING.md). Put `Fixes ontrack-features-t3-2026/team-guide#<issue>` in the PR description.
 
 If a whole area turns out to be badly broken, tell the lead. Each T2 PR is a single merge commit on `t3-keystone`, so a whole PR can be taken out cleanly if we need to.
 
 ## Done when
 
 - [ ] Every part of your area has been used as every role it affects.
-- [ ] Every problem has a card.
+- [ ] Every problem has an issue.
 - [ ] Your summary is posted in the team chat.

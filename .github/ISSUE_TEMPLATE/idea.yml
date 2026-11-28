@@ -1,0 +1,22 @@
+name: Idea or improvement
+description: Something that would make OnTrack or our workflow better
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Who runs into it (student, tutor, convenor, a teammate) and when.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Links, sketches, how another tool does it.

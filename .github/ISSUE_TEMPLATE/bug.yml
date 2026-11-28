@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in OnTrack or the team setup doesn't work
+title: "[area] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. This repo is public: use test accounts and test data only, and never paste passwords, tokens or `.env` contents.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Peer progress (PPI) / cross-unit dashboard
+        - Notifications
+        - Submissions and feedback
+        - Unit Hub / calendar
+        - Theme / dark mode / layout
+        - Accessibility
+        - Sign-in / permissions
+        - Local setup / dev container
+        - Team guide docs
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repo, if you know
+      options:
+        - Not sure
+        - doubtfire-web
+        - doubtfire-api
+        - doubtfire-deploy
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from "Sign in as …". Someone else should be able to follow these and see the same thing.
+      placeholder: |
+        1. Sign in as student_1
+        2. Open unit COS20007, task 2.1
+        3. Click …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Paste error text as text. Add screenshots by dragging them in.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad is it?
+      options:
+        - Blocks use (can't get past it)
+        - Wrong but usable
+        - Cosmetic
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch and commit
+      description: Output of `git branch --show-current` and `git log -1 --oneline` in the repo, if you're running it locally.
+      placeholder: t3-keystone, 179b22c21

@@ -20,10 +20,12 @@ Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t
 | [FEATURE-REVIEW.md](FEATURE-REVIEW.md) | You've been given a T2 feature area to test |
 | [REVIEWING.md](REVIEWING.md) | Someone asks you to review their PR |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Something's broken |
+| [ISSUES.md](ISSUES.md) | You found a bug or have an idea: report it as a GitHub issue |
 | [BRANCHES.md](BRANCHES.md) | You're unsure which branch to use, or what's already on `t3-keystone` |
 | [GLOSSARY.md](GLOSSARY.md) | You meet a word you don't know |
 | [AI-USE.md](AI-USE.md) | You're using Claude, Copilot, ChatGPT or similar |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding agents. Point your agent here. |
+| [skills/](skills/README.md) | Agent skills for commits, PRs, TDD and debugging. Install once. |
 | [templates/pull_request_template.md](templates/pull_request_template.md) | Opening a PR. Copy it into the description. |
 
 ## The repos
@@ -50,3 +52,4 @@ Planner card → your branch (from t3-keystone) → PR into t3-keystone → 1 ap
 - **API docs:** http://localhost:3000/api/docs/
 - **Test logins** (password `password`): `student_1`, `atutor`, `aconvenor`, `aadmin`
 - **Help:** post in the team chat with the exact error and what you ran.
+- **Found a bug?** [Open an issue](https://github.com/ontrack-features-t3-2026/team-guide/issues/new/choose).
