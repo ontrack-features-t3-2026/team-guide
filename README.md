@@ -18,6 +18,7 @@ Organisation: [`ontrack-features-t3-2026`](https://github.com/ontrack-features-t
 | [SETUP.md](SETUP.md) | Getting OnTrack running on your machine |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Before your first change: the workflow from card to merged PR |
 | [FEATURE-REVIEW.md](FEATURE-REVIEW.md) | You've been given a T2 feature area to test |
+| [CHERRY-PICK.md](CHERRY-PICK.md) | Porting a T2 PR from `t2-reference` onto `11.1.x` |
 | [REVIEWING.md](REVIEWING.md) | Someone asks you to review their PR |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Something's broken |
 | [ISSUES.md](ISSUES.md) | You found a bug or have an idea: report it as a GitHub issue |

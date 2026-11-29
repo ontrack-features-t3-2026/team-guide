@@ -71,7 +71,7 @@ Write the decision and the reason in your area's GitHub issue ([ISSUES.md](ISSUE
 
 ### 5. Port it
 1. Make a branch from `11.1.x` in each repo you're changing, e.g. `feature/port-ppi` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-2. Bring over T2's code. For a whole PR: `git cherry-pick -m 1 <merge commit>`. For part of one, copy the files you need. Fix the conflicts by hand, keeping doubtfire-lms's version of anything that isn't part of the feature.
+2. Bring over T2's code. For a whole PR: `git cherry-pick -x -m 1 <merge commit>`. For part of one, copy the files you need. Fix the conflicts by hand, keeping doubtfire-lms's version of anything that isn't part of the feature. Step by step: [CHERRY-PICK.md](CHERRY-PICK.md).
 3. Run the migrations, then your area's tests:
    ```bash
    cd /workspace/doubtfire-api && bundle exec rails test test/api/peer_progress_api_test.rb
