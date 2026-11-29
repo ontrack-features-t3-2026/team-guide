@@ -34,22 +34,19 @@ git log --merges --first-parent --oneline origin/t2-reference
 - [ ] Write down, in a sentence each, what the feature is meant to do for a student, a tutor and a convenor.
 - [ ] Check what doubtfire-lms `11.1.x` already has in the same area. Search the code on `11.1.x` for the same words (e.g. `notification`).
 
-### 2. Use T2's version
-Run the app with api and web on `t2-reference`, and sign in as each role it affects (password `password`): `student_1`, `atutor`, `aconvenor`, `aadmin`.
+### 2. Try it on 11.1.x
+**We only run `11.1.x` and its database.** Don't run `t2-reference`: its database is the old 11.0.x schema plus T2's tables, and it doesn't fit `11.1.x`. Read T2's code on `t2-reference`, but try it out on `11.1.x`.
+
+Cherry-pick the PR onto a branch from `11.1.x` ([CHERRY-PICK.md](CHERRY-PICK.md)), run its migrations, and sign in as each role it affects (password `password`): `student_1`, `atutor`, `aconvenor`, `aadmin`.
 - [ ] The main path works from start to finish.
 - [ ] Empty states: no tasks, no data, a brand new unit.
 - [ ] Errors: bad input, a huge file, refreshing mid-way, the API stopped.
 - [ ] Light and dark mode both look right.
 - [ ] Usable with the keyboard only, and at phone width.
 
-**Don't switch one setup between branches.** `t2-reference` and `11.1.x` have different migrations, so a database set up for one won't fit the other. Keep T2's version in a second clone of deploy, in a folder with a different name. Docker keeps a separate database per folder:
-```bash
-git clone --recurse-submodules -b t2-reference \
-  https://github.com/ontrack-features-t3-2026/doubtfire-deploy.git doubtfire-deploy-t2
-git -C doubtfire-deploy-t2/doubtfire-api switch t2-reference
-git -C doubtfire-deploy-t2/doubtfire-web switch t2-reference
-```
-Only one setup can run at a time, because they use the same container names and ports. Close VS Code on one (or run `docker compose -p <folder>_devcontainer -f .devcontainer/docker-compose.yml down` from it) before opening the other. `down` keeps the database.
+If the cherry-pick has too many conflicts to try it, decide from the code and the T2 PR description instead.
+
+Before you switch back to a branch without the PR, reset your database (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)), so it doesn't keep T2's tables.
 
 ### 3. Check who can see what
 This is where T2's code is least checked, so be thorough.
@@ -63,9 +60,11 @@ For each part of your area, decide one of:
 
 | Decision | When |
 |---|---|
-| **Port** | It works, and doubtfire-lms has nothing like it |
-| **Merge into theirs** | doubtfire-lms has the same feature; add only what T2's version does better |
+| **Port** | It works, and doubtfire-lms has nothing like it. Cherry-pick it and finish it |
+| **Rebuild on 11.1.x** | doubtfire-lms has the same feature (e.g. notifications). Add only what T2's version does better, written the 11.1.x way, with T2's code as a guide |
 | **Drop** | It's broken, unsafe, or doubtfire-lms already does it better |
+
+Any database change follows unit 0 in the backlog: one schema on `11.1.x`, no second copy of a table doubtfire-lms already has.
 
 Write the decision and the reason in your area's GitHub issue ([ISSUES.md](ISSUES.md)), and agree it with the lead before porting.
 
@@ -89,7 +88,7 @@ Large areas go in several PRs: API first, then web. Each PR should still run on 
 
 ## Done when
 
-- [ ] Every part of your area has a decision: port, merge into theirs, or drop.
+- [ ] Every part of your area has a decision: port, rebuild on 11.1.x, or drop.
 - [ ] Everything you're keeping is merged into `11.1.x` and works there as every role it affects.
 - [ ] Every problem has an issue.
 - [ ] Your summary is posted in the team chat.
