@@ -49,6 +49,30 @@ git cherry-pick -x -m 1 0bc75318
 
 If there are no conflicts, you're done with this step. Go to step 5.
 
+### API PRs that change the database
+
+**Don't keep T2's migrations.** We write every database change fresh on `11.1.x`, so there's one clean schema (unit 0 in the backlog). For an API PR with files in `db/`, cherry-pick without committing, then put `db/` back to how `11.1.x` has it:
+
+```bash
+git cherry-pick -x -m 1 --no-commit 0bc75318
+git restore --source=origin/11.1.x --staged --worktree db/
+```
+
+That removes T2's migration files and `schema.rb` changes, and keeps the rest of the PR. Then write the migration yourself, inside the container:
+
+```bash
+cd /workspace/doubtfire-api
+bundle exec rails generate migration CreatePeerProgressSnapshots
+```
+
+Read T2's version for what's needed (`git show 0bc75318:db/migrate/<file>`), but write it to fit `11.1.x`:
+
+- Check unit 0's table first. Some T2 tables and columns are dropped or replaced by doubtfire-lms's.
+- Use the names and types doubtfire-lms uses for the same kind of thing.
+- One migration per feature is fine. You don't need T2's chain of fix-up migrations.
+
+Then run `bundle exec rails db:migrate`. That updates `db/schema.rb`, which you commit along with the migration. Finish with `git commit`. Check the message names the T2 commit, and if it doesn't, add the source line yourself, as in the part-commit example below.
+
 ## 4. Fix the conflicts
 
 ```bash
@@ -75,7 +99,7 @@ Some files you don't merge by hand. Take the 11.1.x version, then regenerate:
 
 | File | Do this |
 |---|---|
-| `db/schema.rb` | `git checkout --ours db/schema.rb`, then after the cherry-pick run `bundle exec rails db:migrate` inside the container |
+| `db/schema.rb`, `db/migrate/` | Don't merge them. Put `db/` back to 11.1.x and write the migration fresh (see "API PRs that change the database" above) |
 | `package-lock.json` | `git checkout --ours package-lock.json`, then run `npm install` inside the container |
 | `Gemfile.lock` | `git checkout --ours Gemfile.lock`, then run `bundle install` inside the container |
 
@@ -138,7 +162,7 @@ git switch -c feature/port-course-flow origin/11.1.x
 git checkout bfaf8a4cb -- src/app/courseflow src/app/api/services/course-flow.service.ts src/app/api/models/course-flow.ts
 ```
 
-This copies those files as T2 had them. For a file that already exists on 11.1.x, apply only T2's changes instead of overwriting it:
+This copies those files as T2 had them. Never copy `db/` this way: write migrations fresh. For a file that already exists on 11.1.x, apply only T2's changes instead of overwriting it:
 
 ```bash
 git diff 179b22c21^1 179b22c21 -- src/app/common/notifications-page | git apply -3
