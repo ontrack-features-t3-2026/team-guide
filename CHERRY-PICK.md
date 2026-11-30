@@ -131,7 +131,7 @@ A PR that goes in cleanly can still fail to build. It may use something an earli
 git log origin/t2-reference -S 'PeerProgressService' --oneline
 ```
 
-If it's from the platform PRs (API #119, web #534), wait until those are ported. Otherwise copy in only the piece you need, and say so in your PR.
+Check `11.1.x` first: doubtfire-lms may already have it, or something newer that does the same job. If not, copy in only the piece you need, even when it comes from the platform PRs (API #119, web #534), and say so in your PR. A missing gem or npm package goes in your PR too: add it to `Gemfile` or `package.json` and run `bundle install` or `npm install` inside the container.
 
 ## 6. Run it and test it
 
