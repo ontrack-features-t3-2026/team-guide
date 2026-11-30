@@ -40,4 +40,35 @@ To see one T2 PR's changes: `git log --merges --oneline origin/t2-reference`, th
 
 ## Your own branches
 
-Short-lived: one per Planner card, named `<type>/<short-description>` (see [CONTRIBUTING.md](CONTRIBUTING.md)), always from `11.1.x`. Delete after merge.
+One per Planner card, named `<type>/<short-description>` (see [CONTRIBUTING.md](CONTRIBUTING.md)), always from `11.1.x`.
+
+**Don't delete a branch after it merges.** The lead sends each feature to thoth-tech from its own branch (see below), then deletes it. GitHub's "Delete branch" button after a merge: leave it.
+
+## Sending work upstream to thoth-tech
+
+The lead does this, once a feature is merged into our `11.1.x` and works there. It needs thoth-tech to have an `11.1.x` branch, which we've asked the maintainers for.
+
+- **One PR per feature, from that feature's own branch.** Our branches start from doubtfire-lms `11.1.x`, and so will thoth-tech's `11.1.x`, so the PR shows only the feature's commits.
+- **Never PR our `11.1.x` itself upstream.** It holds every feature at once, so it would be one huge PR nobody can review.
+- **Never PR into thoth-tech's `11.0.x`.** It's months behind doubtfire-lms, so the PR would drag in hundreds of their commits as well as ours.
+
+```bash
+gh pr create -R thoth-tech/doubtfire-web --base 11.1.x \
+  --head ontrack-features-t3-2026:fix/sign-in-token-fragment
+```
+
+If a feature changes both api and web, open both PRs and link them, as we do inside the organisation.
+
+**If the branch was already deleted,** rebuild it from the merged commit on our `11.1.x`:
+
+```bash
+git fetch origin
+git fetch https://github.com/thoth-tech/doubtfire-web.git 11.1.x:thoth-11.1.x
+git switch -c upstream/<feature> thoth-11.1.x
+git cherry-pick -x <merged commit on origin/11.1.x>
+git push -u origin upstream/<feature>
+```
+
+Use `-m 1` as well if the PR was merged with a merge commit rather than squashed.
+
+Once the thoth-tech PR merges, the lead deletes the branch.

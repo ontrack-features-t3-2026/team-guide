@@ -237,4 +237,4 @@ Other team skills (TDD, debugging, handoff): [skills/README.md](skills/README.md
 - **Top priority: peer progress (PPI).** On `t2-reference`:
   - **Live:** the task-level indicator (`GET /api/projects/:id/task_def_id/:task_definition_id/peer_progress`) and the nightly `AggregatePeerProgressJob`.
   - **Demo-only:** the progress-dashboard unit summary and the burndown peer median. Design notes: `doubtfire-web/docs/ppi-f02-unit-summary-handover.md` on `t2-reference`.
-- **Upstream:** thoth-tech has no `11.1.x` yet; the lead has asked the maintainers for one. Don't open PRs to thoth-tech.
+- **Upstream:** thoth-tech has no `11.1.x` yet; the lead has asked the maintainers for one. Don't open PRs to thoth-tech. Don't delete a merged branch either: the lead sends each feature upstream from its own branch ([BRANCHES.md](BRANCHES.md#sending-work-upstream-to-thoth-tech)).

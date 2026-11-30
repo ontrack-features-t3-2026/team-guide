@@ -11,7 +11,7 @@ small commits + tests
    ↓
 PR into 11.1.x  →  1 teammate approves  →  team lead merges
    ↓
-when a whole feature is done: lead opens a PR to thoth-tech
+when a whole feature is done: lead opens a PR to thoth-tech from your branch
 ```
 
 ## The rules
@@ -113,7 +113,8 @@ New code needs tests:
 - Reply to each comment, even if just "Fixed in abc123".
 - Once approved, the lead merges.
 - Move the Planner card to **Done**.
-- Delete your branch (GitHub offers a button), then start your next card from a fresh `11.1.x`.
+- **Don't delete your branch,** even though GitHub offers a button. The lead sends the feature to thoth-tech from it, then deletes it ([BRANCHES.md](BRANCHES.md#sending-work-upstream-to-thoth-tech)).
+- Start your next card from a fresh `11.1.x`.
 
 ## Keeping your branch up to date
 
